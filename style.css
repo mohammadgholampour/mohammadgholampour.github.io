@@ -99,7 +99,6 @@ header {
 .actions,
 .links,
 nav,
-.location,
 .availability,
 .tags {
   display: flex;
@@ -238,29 +237,6 @@ h1 {
 .portrait img {
   border-radius: 9%;
   box-shadow: 0 20px 50px #23477e17;
-}
-.location {
-  position: absolute;
-  bottom: 7%;
-  left: -12%;
-  gap: 8px;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 8px 32px #0d1c3926;
-  padding: 13px 17px;
-  font-weight: 750;
-  font-size: 14px;
-}
-.location svg {
-  color: var(--blue);
-}
-time:not(:empty) {
-  color: var(--text);
-  border-left: 1px solid #d4dce9;
-  padding-left: 12px;
-  margin-left: 4px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 .band {
   background: #f6f8fc;
@@ -531,11 +507,6 @@ body:has(dialog[open]) {
     margin-right: 4px;
     font-size: 14px;
   }
-  .location {
-    left: -8%;
-    font-size: 12px;
-    padding: 9px 12px;
-  }
   .cards {
     grid-template-columns: 1fr;
   }
@@ -575,9 +546,6 @@ body:has(dialog[open]) {
   }
   .portrait:before {
     inset: -12% -16% -12% -24%;
-  }
-  .location {
-    left: -13%;
   }
   h1 {
     font-size: clamp(38px, 12.3vw, 70px);

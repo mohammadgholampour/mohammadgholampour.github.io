@@ -68,14 +68,3 @@ if (dialog.showModal) {
     if (e.target === dialog) dialog.close();
   };
 }
-
-const localTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Tehran",
-  hour: "2-digit",
-  minute: "2-digit",
-});
-function showTime() {
-  document.querySelector("#time").textContent = localTime.format(new Date());
-}
-showTime();
-setInterval(showTime, 15000);
