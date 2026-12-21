@@ -1,699 +1,305 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mohammad Gholampour - Backend Developer specializing in Python, Django, FastAPI, PostgreSQL, and REST API development.">
-  <title>Mohammad Gholampour - Backend Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: "#172033",
-            muted: "#5f6f86",
-            line: "#dbe5f0",
-            paper: "#f6f8fb",
-            brand: "#1f3a5f",
-            copper: "#9a6735"
-          },
-          boxShadow: {
-            soft: "0 18px 60px rgba(23, 32, 51, 0.10)"
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html {
-      scroll-padding-top: 5.25rem;
-    }
-
-    body {
-      background:
-        radial-gradient(circle at top left, rgba(154, 103, 53, 0.12), transparent 26rem),
-        linear-gradient(180deg, #ffffff 0%, #f6f8fb 42%, #eef3f8 100%);
-      color: #172033;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow-x: hidden;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 80;
-      transform: translateY(-160%);
-      border-radius: 999px;
-      background: #1f3a5f;
-      color: #ffffff;
-      padding: 0.65rem 1rem;
-      font-weight: 800;
-      transition: transform 160ms ease;
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .scroll-progress {
-      position: absolute;
-      inset: auto auto -1px 0;
-      height: 2px;
-      width: var(--scroll-progress, 0%);
-      background: linear-gradient(90deg, #9a6735, #1f3a5f);
-      transition: width 80ms linear;
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
-      transition: box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
-    }
-
-    .is-scrolled {
-      border-color: rgba(31, 58, 95, 0.14);
-      box-shadow: 0 10px 32px rgba(23, 32, 51, 0.08);
-      background: rgba(255, 255, 255, 0.94);
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      border: 1px solid rgba(31, 58, 95, 0.14);
-      background: rgba(255, 255, 255, 0.78);
-      color: #1f3a5f;
-      border-radius: 999px;
-      padding: 0.42rem 0.7rem;
-      font-size: 0.82rem;
-      font-weight: 650;
-      line-height: 1;
-      white-space: nowrap;
-      max-width: 100%;
-    }
-
-    .contact-chip {
-      min-width: 0;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      text-align: left;
-    }
-
-    .hero-shell,
-    .hero-shell > * {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .hero-copy {
-      width: 100%;
-      max-width: min(100%, calc(100vw - 2rem));
-    }
-
-    .hero-title {
-      overflow-wrap: anywhere;
-      word-break: normal;
-      text-wrap: balance;
-    }
-
-    .hero-subtitle,
-    .hero-summary {
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      text-wrap: pretty;
-    }
-
-    .stack-chip {
-      border-color: rgba(154, 103, 53, 0.20);
-      background: rgba(154, 103, 53, 0.08);
-      color: #744820;
-      font-size: 0.76rem;
-      padding: 0.34rem 0.56rem;
-    }
-
-    section[id] {
-      scroll-margin-top: 5.25rem;
-    }
-
-    article {
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-    }
-
-    article:hover {
-      border-color: rgba(31, 58, 95, 0.24);
-      box-shadow: 0 16px 42px rgba(23, 32, 51, 0.08);
-      transform: translateY(-2px);
-    }
-
-    .metric-card {
-      background:
-        linear-gradient(135deg, rgba(31, 58, 95, 0.045), rgba(154, 103, 53, 0.055)),
-        #ffffff;
-    }
-
-    .hero-panel {
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(145deg, rgba(31, 58, 95, 0.98), rgba(23, 32, 51, 0.96)),
-        #172033;
-      color: #ffffff;
-      max-width: 100%;
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 78%);
-      pointer-events: none;
-    }
-
-    .signal {
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .hero-panel p {
-      overflow-wrap: anywhere;
-    }
-
-    .role-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    .role-list li {
-      position: relative;
-      padding-left: 1.35rem;
-    }
-
-    .role-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.72em;
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 999px;
-      background: #9a6735;
-      box-shadow: 0 0 0 4px rgba(154, 103, 53, 0.10);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid rgba(154, 103, 53, 0.42);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      background: rgba(31, 58, 95, 0.16);
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      top: 0.45rem;
-      left: -2.05rem;
-      width: 0.78rem;
-      height: 0.78rem;
-      border: 3px solid #ffffff;
-      border-radius: 999px;
-      background: #9a6735;
-      box-shadow: 0 0 0 2px rgba(154, 103, 53, 0.28);
-    }
-
-    @media (max-width: 767px) {
-      .timeline-item::before {
-        left: -1.5rem;
-      }
-
-      .chip {
-        white-space: normal;
-      }
-
-      .hero-title {
-        width: 100% !important;
-        max-width: 18rem !important;
-        font-size: clamp(2.05rem, 10.5vw, 2.85rem);
-        line-height: 1.03;
-      }
-
-      .hero-subtitle,
-      .hero-summary {
-        width: 100% !important;
-        max-width: 18rem !important;
-      }
-
-      .hero-panel {
-        width: 100%;
-        max-width: 18rem !important;
-        border-radius: 1.5rem;
-      }
-
-      .hero-shell,
-      .hero-copy {
-        width: 100% !important;
-        max-width: 18rem !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-<body class="leading-relaxed antialiased">
-  <a href="#main-content" class="skip-link">Skip to content</a>
-  <header id="header" class="fixed inset-x-0 top-0 z-50 border-b border-line/80 glass">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#hero" class="text-base font-black tracking-tight text-ink sm:text-lg">Mohammad Gholampour</a>
-
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-        <a href="#about" class="nav-item rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:text-brand">About</a>
-        <a href="#skills" class="nav-item rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:text-brand">Skills</a>
-        <a href="#experience" class="nav-item rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:text-brand">Experience</a>
-        <a href="#education" class="nav-item rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:text-brand">Education</a>
-        <a href="#contact" class="nav-item rounded-full px-3 py-2 text-sm font-semibold text-muted transition hover:text-brand">Contact</a>
-      </nav>
-
-      <a href="Mohammad_Gholampour_Resume_EN.pdf" download class="hidden rounded-full bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#172b47] sm:inline-flex">
-        Download CV
-      </a>
-
-      <button id="mobile-menu-button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-brand md:hidden" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="block h-0.5 w-5 bg-current shadow-[0_6px_0_currentColor,0_-6px_0_currentColor]"></span>
-      </button>
-    </div>
-
-    <div id="mobile-menu" class="hidden border-t border-line bg-white md:hidden">
-      <nav class="mx-auto grid max-w-6xl px-4 py-3 text-sm font-semibold text-muted" aria-label="Mobile navigation">
-        <a href="#about" class="rounded-lg px-3 py-2 hover:bg-paper hover:text-brand">About</a>
-        <a href="#skills" class="rounded-lg px-3 py-2 hover:bg-paper hover:text-brand">Skills</a>
-        <a href="#experience" class="rounded-lg px-3 py-2 hover:bg-paper hover:text-brand">Experience</a>
-        <a href="#education" class="rounded-lg px-3 py-2 hover:bg-paper hover:text-brand">Education</a>
-        <a href="#contact" class="rounded-lg px-3 py-2 hover:bg-paper hover:text-brand">Contact</a>
-      </nav>
-    </div>
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
-  </header>
-
-  <main id="main-content">
-    <section id="hero" class="relative overflow-hidden px-4 pt-28 sm:px-6 lg:pt-32">
-      <div class="hero-shell mx-auto grid max-w-6xl gap-10 pb-16 pt-10 md:grid-cols-[1.18fr_0.82fr] md:items-center md:pb-24">
-        <div class="hero-copy">
-          <p class="mb-5 inline-flex rounded-full border border-brand/15 bg-white/80 px-4 py-2 text-sm font-bold text-brand shadow-sm">
-            Open to Remote &amp; International Roles
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohammad Gholampour — Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer at Dayamooz building Python backends for real estate, healthcare and logistics. Explore my work on payments, access control and AI integration."
+    />
+    <link rel="canonical" href="https://mohammadgholampour.github.io/" />
+    <meta
+      property="og:title"
+      content="Mohammad Gholampour — Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Backend systems, software architecture and AI integration. Selected work at Dayamooz."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mohammadgholampour.github.io/" />
+    <meta
+      property="og:image"
+      content="https://mohammadgholampour.github.io/assets/mohammad.jpg"
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M4 1h16q3 0 3 3v16q0 3-3 3H4q-3 0-3-3V4q0-3 3-3M5 9h3v10H5zm1.5-5a1.75 1.75 0 1 0 .01 3.5A1.75 1.75 0 0 0 6.5 4M10 9v10h3v-5.3c0-2.7 3.5-2.8 3.5 0V19h3v-6.2c0-4.5-4.6-4.9-6.5-2.5V9Z"
+        />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="#top" class="logo" aria-label="Mohammad Gholampour, home"
+          ><img src="assets/mark.svg" width="50" height="34" alt=""
+        /></a>
+        <nav id="nav" aria-label="Main">
+          <a href="#about" aria-current="location">About</a
+          ><a href="#projects">Projects</a><a href="#experience">Experience</a
+          ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </nav>
+        <a class="btn resume" href="Mohammad_Gholampour_Resume_EN.pdf" download
+          >Download CV <svg><use href="#download" /></svg
+        ></a>
+        <button
+          class="menu"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <svg><path d="M2 5h16M2 10h16M2 15h16" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main-content">
+      <section id="about" class="wrap hero">
+        <div class="intro" id="hero">
+          <div class="availability">Open to remote opportunities</div>
+          <h1>Mohammad<br />Gholampour<span>.</span></h1>
+          <p class="role">Software Engineer</p>
+          <p class="bio">
+            I build backend systems for real estate, healthcare, and logistics.
+            At Dayamooz, I work on payments, access control, and AI integrations
+            for Lunaya.
           </p>
-          <h1 class="hero-title max-w-4xl text-4xl font-black leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            <span class="block">Mohammad</span>
-            <span class="block">Gholampour</span>
-          </h1>
-          <p class="hero-subtitle mt-4 text-xl font-bold text-brand sm:text-2xl">
-            <span class="block sm:inline">Backend Developer</span>
-            <span class="hidden sm:inline"> | </span>
-            <span class="block sm:inline">Python &amp; Django &amp; FastAPI</span>
-          </p>
-          <p class="hero-summary mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">
-            Backend Developer with 1+ year of experience in logistics, healthcare, and international real estate CRM. Specialized in Django, FastAPI, and PostgreSQL, with 30+ production API endpoints delivered across 3 live projects at Dayamooz.
-          </p>
-
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a class="chip contact-chip hover:border-brand/40 hover:bg-white" href="tel:+989930142744">+98 993 014 2744</a>
-            <a class="chip contact-chip hover:border-brand/40 hover:bg-white" href="mailto:m.gholampour2002@gmail.com">m.gholampour2002@gmail.com</a>
-            <a class="chip contact-chip hover:border-brand/40 hover:bg-white" href="https://www.linkedin.com/in/mohammadgholampour" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="Mohammad_Gholampour_Resume_EN.pdf" download class="inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3.5 text-base font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#172b47]">
-              Download English Resume
-            </a>
-            <a href="#contact" class="inline-flex items-center justify-center rounded-xl border border-brand/25 bg-white px-6 py-3.5 text-base font-black text-brand transition hover:-translate-y-0.5 hover:border-brand">
-              Contact Me
-            </a>
-            <a href="Mohammad_Gholampour_Resume_FA.pdf" download class="inline-flex items-center justify-center rounded-xl border border-line bg-white/80 px-6 py-3.5 text-base font-bold text-muted transition hover:-translate-y-0.5 hover:text-brand">
-              Persian PDF
-            </a>
+          <div class="actions">
+            <a class="btn" href="#projects"
+              >View projects <svg><use href="#arrow" /></svg
+            ></a>
+            <a href="https://github.com/mohammadgholampour" aria-label="GitHub"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/mohammadgholampour/"
+              aria-label="LinkedIn"
+              ><svg><use href="#linkedin" /></svg
+            ></a>
+            <a
+              href="mailto:m.gholampour2002@gmail.com"
+              aria-label="Email Mohammad"
+              ><svg><use href="#mail" /></svg
+            ></a>
           </div>
         </div>
-
-        <aside class="hero-panel rounded-[2rem] p-6 shadow-soft">
-          <div class="relative">
-            <p class="text-sm font-black uppercase tracking-[0.24em] text-white/58">Backend Signal</p>
-            <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.06] p-4 font-mono text-sm leading-7 text-white/82">
-              <p><span class="text-[#f2c14e]">role</span>: Backend Developer</p>
-              <p><span class="text-[#f2c14e]">stack</span>: Python, Django, FastAPI</p>
-              <p><span class="text-[#f2c14e]">database</span>: PostgreSQL, PostGIS</p>
-              <p><span class="text-[#f2c14e]">focus</span>: REST APIs, CRM, logistics</p>
-            </div>
-            <div class="mt-5 grid gap-3">
-              <div class="signal rounded-2xl p-4">
-                <p class="text-3xl font-black text-white">30+</p>
-                <p class="mt-1 text-sm font-semibold text-white/68">REST API endpoints for freight logistics.</p>
-              </div>
-              <div class="signal rounded-2xl p-4">
-                <p class="text-3xl font-black text-white">PostGIS</p>
-                <p class="mt-1 text-sm font-semibold text-white/68">Geospatial processing for routes and freight operations.</p>
-              </div>
-              <div class="signal rounded-2xl p-4">
-                <p class="text-3xl font-black text-white">CRM</p>
-                <p class="mt-1 text-sm font-semibold text-white/68">Listings, reservations, commissions, auth, reporting.</p>
-              </div>
-            </div>
+        <div class="portrait">
+          <img
+            src="assets/mohammad.jpg"
+            alt="Mohammad Gholampour"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+          />
+          <div class="location">
+            <svg><use href="#pin" /></svg>Mashhad, Iran <time id="time"></time>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <section aria-label="Recruiter snapshot" class="px-4 pb-16 sm:px-6">
-      <div class="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <article class="metric-card rounded-2xl border border-line p-5 shadow-sm">
-          <p class="text-xs font-black uppercase tracking-[0.18em] text-copper">Primary fit</p>
-          <p class="mt-2 text-lg font-black text-ink">Backend API roles</p>
-          <p class="mt-1 text-sm leading-6 text-muted">Python, Django, FastAPI, PostgreSQL.</p>
-        </article>
-        <article class="metric-card rounded-2xl border border-line p-5 shadow-sm">
-          <p class="text-xs font-black uppercase tracking-[0.18em] text-copper">Delivery</p>
-          <p class="mt-2 text-lg font-black text-ink">Production systems</p>
-          <p class="mt-1 text-sm leading-6 text-muted">30+ shipped endpoints across live products.</p>
-        </article>
-        <article class="metric-card rounded-2xl border border-line p-5 shadow-sm">
-          <p class="text-xs font-black uppercase tracking-[0.18em] text-copper">Domains</p>
-          <p class="mt-2 text-lg font-black text-ink">3 business areas</p>
-          <p class="mt-1 text-sm leading-6 text-muted">Logistics, healthcare, real estate CRM.</p>
-        </article>
-        <article class="metric-card rounded-2xl border border-line p-5 shadow-sm">
-          <p class="text-xs font-black uppercase tracking-[0.18em] text-copper">Workflow</p>
-          <p class="mt-2 text-lg font-black text-ink">Cross-functional</p>
-          <p class="mt-1 text-sm leading-6 text-muted">Frontend collaboration, Jira, GitLab CI/CD.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="about" class="border-y border-line bg-white px-4 py-16 sm:px-6 sm:py-20">
-      <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.35fr_0.65fr]">
-        <div>
-          <p class="text-sm font-black uppercase tracking-[0.24em] text-copper">Profile</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">Professional Summary</h2>
         </div>
-        <div class="rounded-2xl border border-line bg-paper p-6 sm:p-8">
-          <p class="text-base leading-8 text-muted sm:text-lg">
-            Skilled in RESTful API design, geospatial data processing with PostGIS, query optimization, and cross-functional collaboration with frontend teams. My work at Dayamooz spans production systems in logistics, healthcare, and a Dubai-based real estate CRM.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="px-4 py-16 sm:px-6 sm:py-20">
-      <div class="mx-auto max-w-6xl">
-        <div class="mx-auto max-w-3xl text-center">
-          <p class="text-sm font-black uppercase tracking-[0.24em] text-copper">Core Skills</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">Backend toolkit for production APIs</h2>
-          <p class="mt-4 text-muted">Mapped directly from the English résumé PDF, grouped for quick recruiter scanning.</p>
-        </div>
-
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Languages</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">Python (Advanced)</span>
-              <span class="chip">Java (Basic)</span>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Frameworks</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">Django</span>
-              <span class="chip">Django REST Framework</span>
-              <span class="chip">FastAPI</span>
-              <span class="chip">Celery</span>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Databases</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">PostgreSQL</span>
-              <span class="chip">PostGIS</span>
-              <span class="chip">MySQL</span>
-              <span class="chip">Redis</span>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Concepts</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">RESTful API Design</span>
-              <span class="chip">Clean Code</span>
-              <span class="chip">JWT / CSRF / XSS</span>
-              <span class="chip">Query Optimization</span>
-              <span class="chip">Microservices</span>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Tools</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">Docker</span>
-              <span class="chip">Docker Compose</span>
-              <span class="chip">Git</span>
-              <span class="chip">GitLab</span>
-              <span class="chip">GitHub</span>
-              <span class="chip">Jira</span>
-            </div>
-          </article>
-          <article class="rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <h3 class="text-lg font-black text-brand">Docs &amp; OS</h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="chip">OpenAPI / Swagger</span>
-              <span class="chip">Linux</span>
-              <span class="chip">CLI</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="border-y border-line bg-white px-4 py-16 sm:px-6 sm:py-20">
-      <div class="mx-auto max-w-6xl">
-        <div class="max-w-3xl">
-          <p class="text-sm font-black uppercase tracking-[0.24em] text-copper">Professional Experience</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">Three focused backend roles at Dayamooz</h2>
-          <p class="mt-4 text-muted">Most recent first, with stack chips and role-specific contributions from production work.</p>
-        </div>
-
-        <div class="mt-12 border-l-2 border-line pl-7 md:pl-10">
-          <article class="timeline-item relative pb-12">
-            <div class="rounded-2xl border border-line bg-paper p-6 shadow-sm">
-              <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-xl font-black text-ink">Backend Developer — Lunaya CRM</h3>
-                  <p class="mt-1 font-bold text-brand">Dayamooz | Mashhad, Iran (On-site)</p>
+      </section>
+      <section id="projects" class="band">
+        <div class="wrap block">
+          <h2>Selected projects<span>.</span></h2>
+          <div class="cards">
+            <article>
+              <img src="assets/lunaya.svg" width="400" height="200" alt="" />
+              <div class="body">
+                <small>Real estate</small>
+                <h3>Lunaya CRM</h3>
+                <p>
+                  Connecting property reservations, contracts, and payments for
+                  real estate teams in Dubai.
+                </p>
+                <div class="tags">
+                  <span>FastAPI</span><span>PostgreSQL</span><span>MCP</span>
                 </div>
-                <p class="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-black text-copper">Oct 2025 – Present • 7 months</p>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    When a buyer pays only part of an installment, the team
+                    needs to know which contract the payment belongs to and what
+                    remains due. I worked on payment allocation, installment
+                    schedules, and the ledger entries behind these transactions.
+                  </p>
+                  <p>
+                    I also built approval workflows and connected AI assistants
+                    to business records through the Model Context Protocol
+                    (MCP). The assistant follows the same access rules as the
+                    person asking the question.
+                  </p>
+                  <p>
+                    My work spans Python APIs, asynchronous jobs with Celery and
+                    NATS, and dashboards in React and TypeScript.
+                  </p>
+                </details>
               </div>
-              <p class="mt-5 rounded-xl border border-brand/10 bg-white px-4 py-3 text-sm font-bold leading-6 text-brand">
-                Full CRM API layer for listings, reservations, commissions, authentication, and reporting.
-              </p>
-              <ul class="role-list mt-5 space-y-3 text-sm leading-7 text-muted sm:text-base">
-                <li>Designed and implemented the majority of API routes for a real estate CRM managing property listings, unit reservations, and commission workflows in Dubai.</li>
-                <li>Built end-to-end modules covering listing management, booking lifecycle, and commission calculation using FastAPI.</li>
-                <li>Collaborated with a senior engineer on system architecture decisions and initial data import pipeline.</li>
-                <li>Delivered a fully integrated CRM covering authentication, listings, reservations, and reporting.</li>
-              </ul>
-              <div class="mt-5 flex flex-wrap gap-2" aria-label="Stack">
-                <span class="chip stack-chip">FastAPI</span>
-                <span class="chip stack-chip">Python</span>
-                <span class="chip stack-chip">PostgreSQL</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item relative pb-12">
-            <div class="rounded-2xl border border-line bg-paper p-6 shadow-sm">
-              <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-xl font-black text-ink">Backend Developer — Medlift</h3>
-                  <p class="mt-1 font-bold text-brand">Dayamooz | Mashhad, Iran (On-site)</p>
+            </article>
+            <article>
+              <img src="assets/medlift.svg" width="400" height="200" alt="" />
+              <div class="body">
+                <small>Healthcare</small>
+                <h3>Medlift</h3>
+                <p>
+                  Building APIs for medical records and the clinical workflows
+                  that depend on them.
+                </p>
+                <div class="tags">
+                  <span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
                 </div>
-                <p class="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-black text-copper">Jul 2025 – Oct 2025 • 4 months</p>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    From July to October 2025, I developed REST endpoints for a
+                    healthcare platform. I worked on how the application stores
+                    and retrieves medical data and how clinical teams move
+                    through routine tasks.
+                  </p>
+                  <p>
+                    I worked with the frontend team to translate those workflows
+                    into API requests and responses.
+                  </p>
+                </details>
               </div>
-              <p class="mt-5 rounded-xl border border-brand/10 bg-white px-4 py-3 text-sm font-bold leading-6 text-brand">
-                Healthcare API development with FastAPI in an Agile delivery environment.
-              </p>
-              <ul class="role-list mt-5 space-y-3 text-sm leading-7 text-muted sm:text-base">
-                <li>Developed REST API endpoints for a healthcare platform using FastAPI in an Agile environment.</li>
-                <li>Designed endpoints for medical data management and clinical workflow automation.</li>
-              </ul>
-              <div class="mt-5 flex flex-wrap gap-2" aria-label="Stack">
-                <span class="chip stack-chip">FastAPI</span>
-                <span class="chip stack-chip">Python</span>
-                <span class="chip stack-chip">PostgreSQL</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="timeline-item relative">
-            <div class="rounded-2xl border border-line bg-paper p-6 shadow-sm">
-              <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                <div>
-                  <h3 class="text-xl font-black text-ink">Backend Developer — Truck (Load Truck Partial)</h3>
-                  <p class="mt-1 font-bold text-brand">Dayamooz | Mashhad, Iran (On-site)</p>
+            </article>
+            <article>
+              <img src="assets/truck.svg" width="400" height="200" alt="" />
+              <div class="body">
+                <small>Logistics</small>
+                <h3>Truck</h3>
+                <p>
+                  Mapping freight routes with PostGIS and building 30+ API
+                  endpoints for the operations dashboard.
+                </p>
+                <div class="tags">
+                  <span>Django</span><span>DRF</span><span>PostGIS</span>
                 </div>
-                <p class="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-black text-copper">Nov 2024 – Jul 2025 • 9 months</p>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    From November 2024 to July 2025, I developed the backend for
+                    a freight administration panel. I used PostgreSQL and
+                    PostGIS to work with routes, locations, and freight data.
+                  </p>
+                  <p>
+                    I built more than 30 REST endpoints with Django REST
+                    Framework, optimized database queries, and worked with
+                    frontend developers to integrate the APIs into the panel.
+                  </p>
+                </details>
               </div>
-              <p class="mt-5 rounded-xl border border-brand/10 bg-white px-4 py-3 text-sm font-bold leading-6 text-brand">
-                Sole backend ownership for a freight logistics admin panel with geospatial operations.
-              </p>
-              <ul class="role-list mt-5 space-y-3 text-sm leading-7 text-muted sm:text-base">
-                <li>Designed and implemented 30+ REST API endpoints for the admin panel of a freight logistics system using Django and DRF.</li>
-                <li>Implemented geospatial data processing with PostGIS and PostgreSQL to manage routes, locations, and freight operations.</li>
-                <li>Optimized database queries and integrated new business logic to improve API performance and reliability.</li>
-                <li>Participated in Agile ceremonies: daily stand-ups, sprint tracking in Jira, and deployments via GitLab CI/CD pipelines.</li>
-                <li>Collaborated directly with the frontend team to ensure seamless API integration.</li>
-              </ul>
-              <div class="mt-5 flex flex-wrap gap-2" aria-label="Stack">
-                <span class="chip stack-chip">Django</span>
-                <span class="chip stack-chip">DRF</span>
-                <span class="chip stack-chip">PostgreSQL</span>
-                <span class="chip stack-chip">PostGIS</span>
-                <span class="chip stack-chip">GitLab</span>
-                <span class="chip stack-chip">Jira</span>
-              </div>
-            </div>
-          </article>
-
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section id="education" class="px-4 py-16 sm:px-6 sm:py-20">
-      <div class="mx-auto max-w-6xl">
-        <div class="grid gap-5 lg:grid-cols-3">
-          <article class="rounded-2xl border border-line bg-white p-6 shadow-sm">
-            <p class="text-sm font-black uppercase tracking-[0.2em] text-copper">Education</p>
-            <h2 class="mt-4 text-2xl font-black text-ink">B.Sc. Computer Engineering</h2>
-            <p class="mt-3 font-bold text-brand">Khavaran University | Mashhad, Iran</p>
-            <p class="mt-2 text-muted">2021 – 2025</p>
-          </article>
-
-          <article class="rounded-2xl border border-line bg-white p-6 shadow-sm lg:col-span-2">
-            <p class="text-sm font-black uppercase tracking-[0.2em] text-copper">Training &amp; Courses</p>
-            <h2 class="mt-4 text-2xl font-black text-ink">Code with Mosh (2024)</h2>
-            <p class="mt-3 leading-8 text-muted">
-              Project-based intensive: Django &amp; REST Framework, SQL &amp; Database Design, Docker &amp; DevOps, Java, Design Patterns, Data Structures &amp; Algorithms
+      </section>
+      <section class="wrap block split" id="experience">
+        <h2>Experience<span>.</span></h2>
+        <div class="timeline">
+          <article>
+            <small>Mar 2025 — Present</small>
+            <h3>Backend Developer</h3>
+            <strong>Dayamooz · Full-time</strong>
+            <p>
+              I develop business applications in Python and PostgreSQL. Since
+              October 2025, my focus has been Lunaya, where I work on financial
+              workflows, permissions across companies, and AI integration.
             </p>
           </article>
-
-          <article class="rounded-2xl border border-line bg-white p-6 shadow-sm lg:col-span-3">
-            <p class="text-sm font-black uppercase tracking-[0.2em] text-copper">Languages</p>
-            <p class="mt-4 text-lg font-bold text-ink">
-              Persian — Native <span class="mx-2 text-line">|</span> English — Professional (technical docs &amp; work communication; ready to improve for international teams)
+          <article>
+            <small>Sep 2024 — Feb 2025</small>
+            <h3>Backend Developer Intern</h3>
+            <strong>Dayamooz · Internship</strong>
+            <p>
+              I started with Django, REST APIs, and geospatial queries for
+              freight logistics. After six months, I joined the team full-time.
             </p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section id="contact" class="bg-brand px-4 py-16 text-white sm:px-6 sm:py-20">
-      <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+      </section>
+      <section id="skills" class="wrap block split">
+        <h2>Skills<span>.</span></h2>
+        <dl>
+          <dt>System design</dt>
+          <dd>
+            Domain-driven design, event-driven architecture, API design,
+            relational data modeling
+          </dd>
+          <dt>Backend</dt>
+          <dd>Python, FastAPI, Django, PostgreSQL, PostGIS</dd>
+          <dt>Messaging &amp; infrastructure</dt>
+          <dd>NATS, Celery, Redis, Docker, GitLab CI/CD</dd>
+          <dt>AI integration</dt>
+          <dd>Model Context Protocol (MCP), permission-aware tools</dd>
+          <dt>Frontend</dt>
+          <dd>React, TypeScript</dd>
+        </dl>
+      </section>
+      <section id="education" class="wrap block split">
+        <h2>Education<span>.</span></h2>
         <div>
-          <p class="text-sm font-black uppercase tracking-[0.24em] text-white/70">Contact</p>
-          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Let’s talk about backend roles.</h2>
-          <p class="mt-4 leading-8 text-white/78">
-            Best fit: Python/Django/FastAPI backend roles, API-heavy products, and remote or international teams.
-          </p>
+          <small>Sep 2021 — Feb 2026</small>
+          <h3>BSc in Computer Engineering</h3>
+          <p>Khavaran Institute of Higher Education · Mashhad, Iran</p>
+          <strong>Languages</strong>
+          <p>Persian (native) · English (professional working proficiency)</p>
         </div>
-
-        <div class="rounded-2xl border border-white/15 bg-white/10 p-6 shadow-soft backdrop-blur">
-          <div class="grid gap-3">
-            <a href="mailto:m.gholampour2002@gmail.com" class="rounded-xl bg-white px-4 py-3 font-bold text-brand transition hover:bg-paper">m.gholampour2002@gmail.com</a>
-            <a href="tel:+989930142744" class="rounded-xl bg-white px-4 py-3 font-bold text-brand transition hover:bg-paper">+98 993 014 2744</a>
-            <a href="https://www.linkedin.com/in/mohammadgholampour" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white px-4 py-3 font-bold text-brand transition hover:bg-paper">linkedin.com/in/mohammadgholampour</a>
-          </div>
-          <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            <a href="Mohammad_Gholampour_Resume_EN.pdf" download class="rounded-xl bg-[#f2c14e] px-5 py-3 text-center font-black text-ink transition hover:bg-[#ffd469]">Download Resume (EN)</a>
-            <a href="Mohammad_Gholampour_Resume_FA.pdf" download class="rounded-xl border border-white/25 px-5 py-3 text-center font-black text-white transition hover:bg-white/10">Download Resume (FA)</a>
-          </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap block">
+        <h2>Get in touch<span>.</span></h2>
+        <p>Open to remote and international software engineering roles.</p>
+        <a class="email" href="mailto:m.gholampour2002@gmail.com"
+          >m.gholampour2002@gmail.com <svg><use href="#arrow" /></svg
+        ></a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/mohammadgholampour/"
+            >LinkedIn ↗</a
+          ><a href="https://github.com/mohammadgholampour">GitHub ↗</a
+          ><a href="Mohammad_Gholampour_Resume_EN.pdf" download>English CV ↓</a
+          ><a href="Mohammad_Gholampour_Resume_FA.pdf" download>Persian CV ↓</a
+          ><a href="#top">Back to top ↑</a>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="bg-ink px-4 py-8 text-center text-sm text-white/65 sm:px-6">
-    <p>&copy; <span id="currentYear"></span> Mohammad Gholampour. All rights reserved.</p>
-  </footer>
-
-  <script>
-    const year = document.getElementById("currentYear");
-    const header = document.getElementById("header");
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const scrollProgress = document.getElementById("scroll-progress");
-    const navLinks = document.querySelectorAll(".nav-item");
-    const sections = document.querySelectorAll("main section[id]");
-
-    year.textContent = new Date().getFullYear();
-
-    mobileMenuButton.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      mobileMenuButton.setAttribute("aria-expanded", String(!isHidden));
-    });
-
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const target = document.querySelector(link.getAttribute("href"));
-        if (!target) return;
-        event.preventDefault();
-        mobileMenu.classList.add("hidden");
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-
-    let ticking = false;
-
-    const setActiveNav = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      scrollProgress.style.setProperty("--scroll-progress", `${Math.min(progress, 100)}%`);
-      let active = "hero";
-      const offset = header.offsetHeight + 80;
-      sections.forEach((section) => {
-        if (window.scrollY >= section.offsetTop - offset) active = section.id;
-      });
-      navLinks.forEach((link) => {
-        const isActive = link.getAttribute("href") === `#${active}`;
-        link.classList.toggle("text-brand", isActive);
-        link.classList.toggle("bg-brand/5", isActive);
-      });
-    };
-
-    setActiveNav();
-    window.addEventListener("scroll", () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        setActiveNav();
-        ticking = false;
-      });
-    }, { passive: true });
-  </script>
-</body>
+    </footer>
+    <dialog aria-labelledby="project-title">
+      <button aria-label="Close project">×</button>
+      <div></div>
+    </dialog>
+  </body>
 </html>
