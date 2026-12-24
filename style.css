@@ -342,6 +342,33 @@ summary:hover,
 .email:hover {
   text-decoration: underline;
 }
+.writing {
+  border-bottom: 1px solid var(--rule);
+}
+.post {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 34px;
+}
+.post img {
+  border-radius: 16px;
+}
+.post h3 {
+  font-size: clamp(22px, 2.3vw, 30px);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.post:hover h3 {
+  color: var(--blue);
+}
+.post time {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #5a6982;
+}
 .split {
   display: grid;
   grid-template-columns: 38% 1fr;
@@ -456,6 +483,11 @@ dialog p + p {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+@media (max-width: 1200px) {
+  nav {
+    margin-left: 0;
+  }
+}
 @media (max-width: 1050px) {
   .wrap {
     width: 90%;
@@ -547,6 +579,11 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 670px) {
+  .post {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 24px;
+  }
   .hero {
     display: block;
     padding: 38px 0 24px;

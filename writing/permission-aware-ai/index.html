@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letting AI query company data without breaking permissions</title>
+    <meta
+      name="description"
+      content="An AI assistant that writes its own SQL doesn't know who is allowed to see what. How we enforce permissions in code, and one check that is easy to miss."
+    />
+    <meta name="author" content="Mohammad Gholampour" />
+    <link
+      rel="canonical"
+      href="https://mohammadgholampour.github.io/writing/permission-aware-ai/"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Letting AI query company data without breaking permissions"
+    />
+    <meta
+      property="og:description"
+      content="An AI assistant that writes its own SQL doesn't know who is allowed to see what. How we enforce permissions in code, and one check that is easy to miss."
+    />
+    <meta
+      property="og:url"
+      content="https://mohammadgholampour.github.io/writing/permission-aware-ai/"
+    />
+    <meta
+      property="og:image"
+      content="https://mohammadgholampour.github.io/writing/permission-aware-ai/cover.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="../../fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../article.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../" class="logo" aria-label="Mohammad Gholampour, home"
+          >Mohammad Gholampour<span>.</span></a
+        >
+        <a class="back" href="../../#writing">Back to portfolio</a>
+      </div>
+    </header>
+    <main id="main-content" class="article">
+      <div class="column intro-text">
+        <h1>Letting AI query company data without breaking permissions</h1>
+        <div class="byline">
+          <img
+            src="../../assets/mohammad.jpg"
+            alt=""
+            width="44"
+            height="44"
+          />
+          <p>
+            <strong>Mohammad Gholampour</strong>
+            <span
+              ><time datetime="2026-12-24">December 24, 2026</time>, 4 minute
+              read</span
+            >
+          </p>
+        </div>
+        <p class="lead">
+          Two people ask our AI assistant the same question: “How much do
+          customers owe us?”
+        </p>
+        <p>
+          One is a finance director who can see every project. The other manages
+          a single project. They should get different answers.
+        </p>
+        <p>
+          The assistant doesn’t know that. It writes a SQL query, and the query
+          reads whatever the database lets it read. If nothing stands in
+          between, the project manager gets the finance director’s answer.
+        </p>
+      </div>
+
+      <figure class="demo" id="demo">
+        <fieldset>
+          <legend>Who is asking?</legend>
+          <label
+            ><input type="radio" name="person" value="director" checked /><span
+              >Finance director</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="person" value="manager" /><span
+              >Project B manager</span
+            ></label
+          >
+        </fieldset>
+        <div class="demo-body">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Overdue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-hidden-for="manager">
+                <td>Project A</td>
+                <td>Customer 1</td>
+                <td>42,000</td>
+              </tr>
+              <tr data-hidden-for="manager">
+                <td>Project A</td>
+                <td>Customer 2</td>
+                <td>18,500</td>
+              </tr>
+              <tr>
+                <td>Project B</td>
+                <td>Customer 3</td>
+                <td>27,000</td>
+              </tr>
+              <tr>
+                <td>Project B</td>
+                <td>Customer 4</td>
+                <td>9,500</td>
+              </tr>
+              <tr data-hidden-for="manager">
+                <td>Project C</td>
+                <td>Customer 5</td>
+                <td>61,000</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chat">
+            <p class="ask">How much do customers owe us?</p>
+            <p class="reply" aria-live="polite">
+              Customers owe <strong>158,000</strong> across all three projects.
+            </p>
+          </div>
+        </div>
+        <figcaption>
+          Switch the person to see what the assistant can read. The data is made
+          up.
+        </figcaption>
+      </figure>
+
+      <div class="column">
+        <p>
+          I’ve spent part of this year on this problem, in a business
+          application with several companies, many projects, and many roles. Here is what we built, and what I would tell someone starting the same work.
+        </p>
+
+        <h2>Why the prompt isn’t enough</h2>
+        <p>
+          The quick fix is to tell the model who is asking: “This user can only
+          see Project B. Never show anything else.”
+        </p>
+        <p>
+          That works most of the time, which is what makes it risky. A model can
+          forget an instruction, misread it, or be talked out of it. When that
+          happens, nothing stops the query. You may not even notice, because a
+          wrong number looks the same as a right one.
+        </p>
+        <p>
+          So we treat the model’s SQL like any other user input. The model can
+          ask for anything. Our code decides what it gets.
+        </p>
+
+        <h2>Check the query, then narrow it</h2>
+        <p>
+          The model still writes the SQL. Before the database sees it, our code
+          parses the query and looks at every table in it.
+        </p>
+        <p>
+          Each table has a rule that says who may read it. A table without a
+          rule is closed. That is strict, but it means a new table can’t leak
+          just because somebody forgot about it.
+        </p>
+        <p>
+          Then we add the person’s limits. One condition at the end of the query
+          would be easy to get around with a join or a subquery, so we put the
+          filter inside every place a table is used.
+        </p>
+      </div>
+
+      <figure class="compare">
+        <div>
+          <h3>What the model wrote</h3>
+          <pre><code>SELECT sum(amount)
+FROM overdue_payments</code></pre>
+        </div>
+        <div>
+          <h3>What the database ran</h3>
+          <pre><code>SELECT sum(amount)
+FROM (
+  SELECT amount
+  FROM overdue_payments
+  <mark>WHERE project_id IN (:allowed)</mark>
+) AS overdue_payments</code></pre>
+        </div>
+        <figcaption>
+          A simplified example. The model can’t change the highlighted line.
+        </figcaption>
+      </figure>
+
+      <div class="column">
+        <p>
+          The query then runs through a database login that can only read, with a
+          time limit. If our code misses something, the assistant still can’t
+          change any data.
+        </p>
+        <p>
+          The limits come from the same place the dashboard gets them. If you
+          can’t see a project on the screen, the assistant can’t read it for you
+          either. Two separate sets of permission rules would slowly drift
+          apart.
+        </p>
+        <p>
+          PostgreSQL can also do this kind of filtering itself, with row-level
+          security. If your rules fit there, it’s a good place to start. Our rules live in the application, where the dashboard and the assistant share them.
+        </p>
+      </div>
+
+      <figure class="path">
+        <ol>
+          <li>
+            <h3>The model</h3>
+            <p>Reads the question and writes a query. We don’t trust it.</p>
+          </li>
+          <li class="trusted">
+            <h3>Our code</h3>
+            <p>Refuses tables this person may not read.</p>
+            <p>Adds the person’s limits to every table.</p>
+            <p>Compares the final query with the one it approved.</p>
+          </li>
+          <li>
+            <h3>The database</h3>
+            <p>Runs the query with a read-only login and a time limit.</p>
+          </li>
+        </ol>
+        <figcaption>
+          Every question takes this path. The permission decisions all happen in
+          the middle.
+        </figcaption>
+      </figure>
+
+      <div class="column">
+        <h2>Run the query you checked</h2>
+        <p>
+          The last check in the middle box is easy to skip, because most of the time it changes nothing.
+        </p>
+        <p>
+          Our code parses the query, checks it, and turns it back into text for the database. If that last step gets even one unusual value wrong, the query you checked and the query you send are no longer the same. At that
+          point, the earlier checks mean nothing.
+        </p>
+        <p>
+          So we parse the final text once more and compare it with the query we approved. If the two don’t match, it doesn’t run.
+        </p>
+        
+
+        <h2>Zero is also an answer</h2>
+        <p>
+          Now say the Project B manager asks how much customers owe in Project
+          C. The filter does its job, the query finds no rows, and the assistant reports zero.
+        </p>
+        <p>
+          Nothing leaked, but the answer is still wrong. Zero tells the manager
+          that everyone in Project C has paid.
+        </p>
+      </div>
+
+      <figure class="answers">
+        <p class="reply">Customers in Project C owe <strong>0</strong>.</p>
+        <p class="reply good">You don’t have access to Project C.</p>
+        <figcaption>
+          Both answers keep the data safe. Only the second one is true.
+        </figcaption>
+      </figure>
+
+      <div class="column">
+        <p>
+          So we send the assistant a short note with the results, saying which
+          companies and projects this person can see. With that, it can explain
+          that something is out of reach instead of reporting it as empty.
+        </p>
+
+        <h2>How we tested it</h2>
+        <p>
+          We asked the assistant hundreds of simple questions as people in
+          different roles, and checked the answers against the database. For the
+          totals that matter, we compared them with what the same person is
+          allowed to see in the dashboard.
+        </p>
+        <p>
+          We also tried to break it, using joins, nested queries, and direct
+          requests for other people’s projects. Each attempt had to be refused
+          or come back with nothing.
+        </p>
+
+        <h2>If you’re building something similar</h2>
+        <ul>
+          <li>Decide permissions in code. Use the prompt for tone and context.</li>
+          <li>Start with every table closed, and open them one at a time.</li>
+          <li>Check the exact text the database will run.</li>
+          <li>Make “no access” look different from “zero”.</li>
+        </ul>
+        <p>
+          None of this depends on which model you use, so it keeps working when
+          you change it.
+        </p>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap block">
+        <h2>Get in touch</h2>
+        <p>Questions and corrections are welcome.</p>
+        <a class="email" href="mailto:m.gholampour2002@gmail.com"
+          >m.gholampour2002@gmail.com</a
+        >
+        <div class="links">
+          <a href="../../">Portfolio</a
+          ><a href="https://www.linkedin.com/in/mohammadgholampour/">LinkedIn</a
+          ><a href="https://github.com/mohammadgholampour">GitHub</a
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
