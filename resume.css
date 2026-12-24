@@ -1,0 +1,44 @@
+/* Shared styles for resume-en.html and resume-fa.html (one A4 page each). */
+/* Static Manrope weights: Chrome embeds variable fonts as Type 3, which renders unevenly in PDF viewers. */
+@font-face { font-family: ManropeStatic; src: url(fonts/Manrope-Regular.ttf); font-weight: 400; }
+@font-face { font-family: ManropeStatic; src: url(fonts/Manrope-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: ManropeStatic; src: url(fonts/Manrope-ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: "Noto Arabic"; src: url(fonts/NotoSansArabic-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Noto Arabic"; src: url(fonts/NotoSansArabic-Bold.ttf); font-weight: 700; }
+@page { size: A4; margin: 0; }
+:root { --ink: #101d36; --blue: #2456e9; --text: #3c4a63; --rule: #e2e7f1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { width: 210mm; min-height: 296mm; margin: 0 auto; background: #fff; color: var(--text); font: 400 9.3pt/1.52 ManropeStatic, sans-serif; }
+a { color: inherit; text-decoration: none; }
+header { background: var(--ink); color: #fff; padding: 10mm 15mm 8mm; border-bottom: 1.6mm solid var(--blue); }
+h1 { font-size: 27pt; font-weight: 800; line-height: 1.1; letter-spacing: -0.6pt; }
+/* The accent dot is a shape, not a character, so applicant tracking systems read clean text. */
+h1 span, h2 span { display: inline-block; width: 0.17em; height: 0.17em; margin-inline-start: 0.1em; border-radius: 50%; background: #6d93ff; }
+.role { margin-top: 1.6mm; font-size: 11.5pt; font-weight: 600; color: #b9caff; }
+.contact { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin-top: 5mm; font-size: 8.6pt; font-weight: 400; color: #e4eaf8; }
+main { padding: 3mm 15mm 0; }
+section { display: grid; grid-template-columns: 30mm 1fr; column-gap: 6mm; padding: 4.2mm 0; border-top: 0.25mm solid var(--rule); }
+section:first-child { border-top: 0; }
+h2 { font-size: 11.5pt; font-weight: 800; line-height: 1.35; color: var(--ink); }
+h2 span { background: var(--blue); }
+.lead { font-size: 10pt; color: var(--ink); }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+h3 { font-size: 11pt; font-weight: 800; color: var(--ink); }
+h3 small { font-size: 9.3pt; font-weight: 600; color: var(--text); }
+h4 { font-size: 9.8pt; font-weight: 600; color: var(--blue); }
+h4 small { font-size: 9pt; font-weight: 400; color: var(--text); }
+.date { flex: none; font-size: 8.4pt; font-weight: 600; color: var(--text); }
+.project { margin-top: 3.2mm; }
+.job + .job { margin-top: 4.5mm; }
+ul { margin-top: 0.8mm; list-style: none; }
+li { position: relative; margin-top: 0.9mm; padding-inline-start: 4mm; }
+li::before { content: ""; position: absolute; inset-inline-start: 0.4mm; top: 2mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--blue); }
+b { font-weight: 600; color: var(--ink); }
+.skills p + p { margin-top: 1.1mm; }
+[dir="rtl"] body { font-family: "Noto Arabic", ManropeStatic, sans-serif; font-size: 9.2pt; line-height: 1.72; }
+[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.35; font-size: 25pt; }
+[dir="rtl"] .contact { justify-content: flex-end; }
+[dir="rtl"] b, [dir="rtl"] h4 { font-weight: 700; }
+[dir="rtl"] li::before { top: 2.3mm; }
+.under { grid-column: 2; }
