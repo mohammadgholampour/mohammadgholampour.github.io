@@ -159,6 +159,18 @@
           application with several companies, many projects, and many roles. Here is what we built, and what I would tell someone starting the same work.
         </p>
 
+        <h2>Where we started</h2>
+        <p>
+          The assistant lets people ask questions about company data in plain
+          language. An early version had a simple rule: if someone could only
+          see some of the companies, it turned them away. That was safe, but no
+          use to them.
+        </p>
+        <p>
+          We wanted them to get real answers, and only from the data they were
+          already allowed to see.
+        </p>
+
         <h2>Why the prompt isn’t enough</h2>
         <p>
           The quick fix is to tell the model who is asking: “This user can only
@@ -304,6 +316,17 @@ FROM (
           We also tried to break it, using joins, nested queries, and direct
           requests for other people’s projects. Each attempt had to be refused
           or come back with nothing.
+        </p>
+
+        <h2>Where it is now</h2>
+        <p>
+          People with limited access can now ask about their own projects,
+          sales, and payments. The same question gives each person a different
+          answer, based on what they can see.
+        </p>
+        <p>
+          Some areas are still closed. We open them only when we have a rule we
+          trust.
         </p>
 
         <h2>If you’re building something similar</h2>
